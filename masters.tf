@@ -93,9 +93,9 @@ resource "aws_launch_template" "master" {
     }
   }
 
-  # Allow containers to talk to IMDSv2 endpoint if needed by allowing 2 hops
+  # Allow 2 hops so containers not on host network can talk to the IMDSv2 endpoint (needed for aws-ebs-csi-driver)
   metadata_options {
-    http_tokens                 = "optional"
+    http_tokens                 = "required"
     http_put_response_hop_limit = 2
   }
 
