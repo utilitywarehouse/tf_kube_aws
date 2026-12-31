@@ -53,6 +53,10 @@ resource "aws_instance" "cfssl" {
   subnet_id              = var.control_plane_private_subnet_ids[0]
   private_ip             = var.cfssl_server_address
 
+  metadata_options {
+    http_tokens = "required"
+  }
+
   launch_template {
     id = aws_launch_template.cfssl.id
   }

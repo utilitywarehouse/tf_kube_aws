@@ -55,6 +55,10 @@ resource "aws_instance" "etcd" {
   subnet_id              = var.control_plane_private_subnet_ids[count.index % length(var.control_plane_private_subnet_ids)]
   private_ip             = var.etcd_addresses[count.index]
 
+  metadata_options {
+    http_tokens = "required"
+  }
+
   launch_template {
     id = aws_launch_template.etcd[count.index].id
   }
